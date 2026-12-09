@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#0b0614" />
+<title>Nebula Run</title>
+  <script type="module" crossorigin src="/nebula-run-play/assets/index-CSzr-9C6.js"></script>
+  <link rel="stylesheet" crossorigin href="/nebula-run-play/assets/index-CBOmverK.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="flash"></div>
+<div id="vignette"></div>
+<div id="popups"></div>
+
+<!-- HUD -->
+<div id="hud" hidden>
+  <div id="hudLeft">
+    <div id="score">0</div>
+    <div id="mult"><span id="multVal">x1</span><div id="comboBar"><i></i></div></div>
+  </div>
+  <div id="hudCenter">
+    <div id="objective">Reach the jump gate</div>
+    <div id="progress"><i></i><b></b></div>
+    <div id="bossBar" hidden><span id="bossName">WARDEN</span><div><i></i></div></div>
+  </div>
+  <div id="hudRight">
+    <div class="meter" id="hull"><span>HULL</span><div><i></i></div></div>
+    <div class="meter" id="boost"><span>BOOST</span><div><i></i></div></div>
+    <div id="weapons"></div>
+  </div>
+  <button id="pauseBtn" aria-label="Pause">II</button>
+</div>
+<div id="banner" hidden><h2></h2><p></p></div>
+
+<!-- Touch controls -->
+<div id="touch" hidden>
+  <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
+  <button id="boostBtn">BOOST</button>
+  <button id="fireBtn">FIRE</button>
+</div>
+
+<!-- Title -->
+<section id="title" class="screen">
+  <div class="logo"><h1 id="logoText">NEBULA RUN</h1><p>a space campaign</p></div>
+  <button id="playBtn" class="big">PLAY</button>
+  <p class="hint desk">WASD / Arrows or Mouse to steer &middot; Space / Click to fire &middot; Shift to boost &middot; P to pause</p>
+  <p class="hint mob">Left thumb: steer &middot; Right thumb: FIRE &amp; BOOST</p>
+</section>
+
+<!-- Campaign map -->
+<section id="map" class="screen" hidden>
+  <header><button id="mapBack" class="ghost">&#8592;</button><h2>CAMPAIGN</h2><div id="starTotal">&#9733; 0/15</div></header>
+  <div id="route"><svg id="routeSvg" preserveAspectRatio="none"></svg><div id="nodes"></div></div>
+  <div id="levelCard">
+    <div class="lc-top"><span id="lcNum">SECTOR 1</span><span id="lcStars"></span></div>
+    <h3 id="lcName">Asteroid Drift</h3>
+    <p id="lcGoal"></p>
+    <p id="lcBest" class="dim"></p>
+    <button id="launchBtn" class="big">LAUNCH</button>
+  </div>
+</section>
+
+<!-- Pause -->
+<section id="pause" class="screen dim-bg" hidden>
+  <h2>PAUSED</h2>
+  <button id="resumeBtn" class="big">RESUME</button>
+  <button id="pauseRetry" class="ghost">RESTART LEVEL</button>
+  <button id="pauseMap" class="ghost">CAMPAIGN MAP</button>
+  <button id="muteBtn" class="ghost">SOUND: ON</button>
+</section>
+
+<!-- Level complete -->
+<section id="complete" class="screen dim-bg" hidden>
+  <p class="kicker" id="cmpKicker">SECTOR CLEARED</p>
+  <h2 id="cmpName"></h2>
+  <div id="cmpStars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+  <table id="cmpTable"></table>
+  <p id="cmpNew" class="gold" hidden>NEW BEST!</p>
+  <div class="row"><button id="cmpMap" class="ghost">MAP</button><button id="cmpRetry" class="ghost">RETRY</button><button id="cmpNext" class="big">NEXT</button></div>
+</section>
+
+<!-- Game over -->
+<section id="over" class="screen dim-bg" hidden>
+  <p class="kicker red">SHIP DESTROYED</p>
+  <h2 id="overName"></h2>
+  <p id="overInfo"></p>
+  <div class="row"><button id="overMap" class="ghost">MAP</button><button id="overRetry" class="big">RETRY</button></div>
+</section>
+
+</body>
+</html>
